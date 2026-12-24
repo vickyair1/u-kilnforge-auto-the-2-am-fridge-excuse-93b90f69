@@ -5,12 +5,14 @@ import os
 import sys
 
 # Twelve words: an apology that turns into a filter-change ransom note.
+# The fridge confesses nothing until its filter is changed.
 LINE = "Sorry. Change my filter and I'll tell you where the pudding went."
 MAX_CHARS = 100
 MAX_WORDS = 15
 
 
 def checked_bytes() -> bytes:
+    # Enforce the gate (1-100 chars) and the judge cap (15 words).
     if not 1 <= len(LINE) <= MAX_CHARS:
         raise ValueError("gate wants 1..100 characters")
     if len(LINE.split()) > MAX_WORDS:
